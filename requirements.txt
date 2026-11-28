@@ -1,0 +1,3 @@
+numpy
+matplotlib
+torch  # only needed for the training example in simulate.ipynb
