@@ -34,7 +34,7 @@ From the command line, `python gmm2d.py --n 50000 --seed 42 --out gmm2d_sim.npz`
 
 ## Notes on the metrics
 
-- `fisher` is a grid estimate of the Fisher divergence $\int p\,|s_\theta - s|^2\,dx$. It is the most reliable of the four.
+- `fisher` is a grid estimate of the Fisher divergence $`\int p(x)\, |s_\theta - s|^2 \, dx`$. It is the most reliable of the four.
 - `mse` weights every grid point equally, so it is dominated by empty regions far from the data.
 - `rel_err` divides by $|s|$, which goes to zero at the mode centres, so it is inflated there.
 - `cos_sim` measures how well the arrow directions agree; 1 means identical.
@@ -47,9 +47,11 @@ an unavoidable error from the noise (about 0.54 in `fisher` at $\sigma = 0.3$).
 
 Denoising score matching with noise $\tilde x = x + \sigma\varepsilon$ and the $\sigma^2$ weighting:
 
-$$L(\theta) = \mathbb{E}\,\big\|\sigma\, s_\theta(x + \sigma\varepsilon) + \varepsilon\big\|^2$$
+```math
+L(\theta) = \mathbb{E}\, \big\| \sigma\, s_\theta(x + \sigma\varepsilon) + \varepsilon \big\|^2
+```
 
-The minimum achievable loss is $d - \sigma^2\,\mathbb{E}|s_\sigma|^2$, about 1.62 for this mixture at $\sigma = 0.3$.
+The minimum achievable loss is $`d - \sigma^2 \, \mathbb{E}|s_\sigma|^2`$, about 1.62 for this mixture at $\sigma = 0.3$.
 
 References:
 - P. Vincent, "A Connection Between Score Matching and Denoising Autoencoders," *Neural Computation* 23(7), 1661–1674, 2011.
